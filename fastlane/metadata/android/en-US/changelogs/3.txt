@@ -1,0 +1,5 @@
+v2.0.0
+- Added long-press reorder for habits
+- Added custom emoji as habit icons
+- 12 new fixed themes
+- Rewritten haptics with strength slider

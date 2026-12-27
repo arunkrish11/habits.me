@@ -1,4 +1,21 @@
 # Changelog
+## 2.1.0
+- Added "Best Consistency" (highest 30-day score) to the habit stats
+- Fixed the notification icon (now a check-circle, not a white square)
+- Added a manual "Check for updates" button in Settings (needs internet)
+
+## [2.0.0] - 2026-10-02
+
+### Added
+- Long-press to reorder habits (Active and Inactive lists)
+- Custom emoji as habit icons
+- 12 fixed themes (Black, Charcoal, Midnight, Dark Forest, Dark Teal, Wine, Coffee, etc.)
+- Notification on/off switch in Settings
+- Rewritten haptics with strength slider
+
+### Changed
+- Database schema 4: added `emoji` and `sortOrder` columns
+- Backups now include emoji and sortOrder
 
 ## 1.0.1
 - Added a habit icon picker, and icons on the dashboard

@@ -20,8 +20,9 @@ class PrivacyScreen extends StatelessWidget {
           const SizedBox(height: 16),
           const Text(
             'Your habits and history are stored only on this phone. '
-            'The app has no account, no analytics and no internet access '
-            'for your data.',
+            'The app has no account and no analytics. The only network '
+            'request is the "Check for updates" button in Settings. It asks '
+            'GitHub for the latest version number and sends none of your data.',
           ),
           const SizedBox(height: 16),
           const Text(

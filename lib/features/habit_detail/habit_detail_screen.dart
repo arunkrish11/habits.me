@@ -133,6 +133,9 @@ class _HabitDetailScreenState extends ConsumerState<HabitDetailScreen> {
                   '${stats.consistency}%',
                   'Consistency Score',
                 ),
+                _statRow(Icons.emoji_events_outlined,
+                    '${maxConsistency(logs)}%', 
+                    'Best Consistency'),
                 _statRow(
                   Icons.local_fire_department_outlined,
                   '${stats.current} days',

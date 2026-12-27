@@ -1,6 +1,6 @@
 # habits.me
 
-A privacy-first habit tracker for Android. All data stays on your phone: no account, no analytics, no internet access for your data.
+A privacy-first habit tracker for Android. All data stays on your phone: no account, no analytics, no analytics access for your data.
 
 ## Features
 - Habits with an end date, icon and daily upvote / downvote
@@ -10,6 +10,8 @@ A privacy-first habit tracker for Android. All data stays on your phone: no acco
 - Daily reminder notification
 - Backup and restore through the system file browser, plus daily auto backup
 - Theme colors
+- Best consistency score
+- Manual update check
 
 ## Install
 **With Obtainium (recommended, gets updates automatically)**
@@ -53,7 +55,7 @@ flutter build apk --release
 Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
 ## Privacy
-The app sends no data anywhere. Backups are files you create and keep yourself.
+The app sends no personal data anywhere. The only network request is the optional Check for updates button, which asks GitHub for the latest release number. GitHub can see your IP address, like any website. Backups are files you create and keep yourself.
 
 ## License
 Add your license here after choosing it (see `LICENSE`).

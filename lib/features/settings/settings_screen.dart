@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/update_checker.dart';
 import '../../core/backup_service.dart';
 import '../../core/haptic_service.dart';
 import '../../core/notification_service.dart';
@@ -25,6 +26,8 @@ class SettingsScreen extends ConsumerStatefulWidget {
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   TimeOfDay? _reminder;
   bool _auto = false;
+  bool _checking = false;
+  UpdateResult? _update;
 
   @override
   void initState() {
@@ -117,6 +120,31 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   Future<void> _open(String url) =>
       launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    Future<void> _checkUpdate() async {
+    setState(() {
+      _checking = true;
+      _update = null;
+    });
+    final r = await UpdateChecker.check();
+    if (!mounted) return;
+    setState(() {
+      _checking = false;
+      _update = r;
+    });
+  }
+
+  String _updateText() {
+    final u = _update;
+    if (u == null) return 'Needs internet. Tap to check.';
+    switch (u.state) {
+      case UpdateState.upToDate:
+        return 'No worries, you are in the latest version.';
+      case UpdateState.available:
+        return 'Good news, you have an update! v${u.latest}';
+      case UpdateState.failed:
+        return 'Could not check. Please check your internet connection.';
+    }
+  }
 
   Widget _card(List<Widget> children) => Container(
     decoration: BoxDecoration(
@@ -260,6 +288,27 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 MaterialPageRoute(builder: (_) => const PrivacyScreen()),
               ),
             ),
+          ]),
+                    const SizedBox(height: 16),
+          _card([
+            ListTile(
+              title: const Text('Check for updates'),
+              subtitle: Text(_updateText()),
+              trailing: _checking
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.refresh),
+              onTap: _checking ? null : _checkUpdate,
+            ),
+            if (_update?.state == UpdateState.available)
+              ListTile(
+                title: const Text('Open download page'),
+                trailing: const Icon(Icons.open_in_new, size: 18),
+                onTap: () => _open(UpdateChecker.releasesPage),
+              ),
           ]),
           const SizedBox(height: 24),
           FutureBuilder<PackageInfo>(
