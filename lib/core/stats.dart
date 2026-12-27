@@ -69,3 +69,28 @@ DateTime dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
 // True if the habit's end date is before the given day
 bool endedBefore(Habit h, DateTime day) =>
     h.endDate != null && dateOnly(h.endDate!).isBefore(dateOnly(day));
+
+// Best consistency ever: the highest 30-day score on any day of the history
+int maxConsistency(List<HabitLog> logs) {
+  final done = <String>{
+    for (final l in logs)
+      if (l.status == 1) l.day
+  };
+  if (done.isEmpty) return 0;
+
+  final first = done.reduce((a, b) => a.compareTo(b) < 0 ? a : b);
+  final today = dateOnly(DateTime.now());
+  var day = dateOnly(DateTime.parse(first));
+  final window = <bool>[]; // the last 30 days, oldest first
+  var inWindow = 0;
+  var best = 0;
+  while (!day.isAfter(today)) {
+    final isDone = done.contains(dayKey(day));
+    window.add(isDone);
+    if (isDone) inWindow++;
+    if (window.length > 30 && window.removeAt(0)) inWindow--;
+    if (inWindow > best) best = inWindow;
+    day = DateTime(day.year, day.month, day.day + 1);
+  }
+  return (best * 100 / 30).round();
+}
