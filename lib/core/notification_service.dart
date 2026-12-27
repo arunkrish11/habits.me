@@ -15,7 +15,7 @@ class NotificationService {
     tz.setLocalLocation(tz.getLocation(name));
     await _plugin.initialize(
       settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        android: AndroidInitializationSettings('ic_notification'),
       ),
     );
   }
@@ -55,6 +55,7 @@ class NotificationService {
         android: AndroidNotificationDetails(
           'daily_reminder',
           'Daily reminder',
+          icon: 'ic_notification',
           importance: Importance.high,
           priority: Priority.high,
         ),
