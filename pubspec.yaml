@@ -1,5 +1,5 @@
 name: habits_me
-description: "Habits keep you alive."
+description: "The habits, that keeps you alive."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 2.0.0+3
+version: 2.1.0+4
 
 environment:
   sdk: ^3.13.4
@@ -49,6 +49,7 @@ dependencies:
   package_info_plus: ^10.2.1
   vibration: ^3.2.1
   emoji_picker_flutter: ^4.5.4
+  http: ^1.7.0
 
 dev_dependencies:
   flutter_test:

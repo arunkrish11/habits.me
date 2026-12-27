@@ -1,0 +1,3 @@
+<p>habits.me is a privacy-first habit tracker.</p>
+<p>Everything is stored locally on your phone. No account, no analytics, no server.</p>
+<p>Create habits, vote each day with up/down arrows, and track your consistency score, current streak, and longest streak.</p>

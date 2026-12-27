@@ -1,4 +1,9 @@
 # Changelog
+## 2.1.0
+- Added "Best Consistency" (highest 30-day score) to the habit stats
+- Fixed the notification icon (now a check-circle, not a white square)
+- Added a manual "Check for updates" button in Settings (needs internet)
+
 ## [2.0.0] - 2026-10-02
 
 ### Added
