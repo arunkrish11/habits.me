@@ -1,8 +1,12 @@
 # Changelog
 ## 2.1.0
 - Added "Best Consistency" (highest 30-day score) to the habit stats
-- Fixed the notification icon (now a check-circle, not a white square)
-- Added a manual "Check for updates" button in Settings (needs internet)
+- Added a "Check for updates" button in Settings, with a download link when a newer version exists (needs internet, only runs when tapped)
+- Notification now shows the habits.me logo, and a clearer small icon
+- 20 themes, including 5 black themes with different button colors
+- Custom emoji field is now one full-width tap target
+- Settings and New habit are now icon buttons at the bottom of the home screen
+- The app now uses the phone's system font
 
 ## [2.0.0] - 2026-10-02
 

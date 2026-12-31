@@ -5,9 +5,16 @@ import 'package:package_info_plus/package_info_plus.dart';
 enum UpdateState { upToDate, available, failed }
 
 class UpdateResult {
-  const UpdateResult(this.state, {this.latest = ''});
+  const UpdateResult(
+    this.state, {
+    this.latest = '',
+    this.releaseUrl = UpdateChecker.releasesPage,
+    this.downloadUrl,
+  });
   final UpdateState state;
   final String latest; // for example 2.1.0
+  final String releaseUrl; // the release page
+  final String? downloadUrl; // direct APK link, if the release has one
 }
 
 class UpdateChecker {
@@ -25,13 +32,30 @@ class UpdateChecker {
           .timeout(const Duration(seconds: 10));
       if (res.statusCode != 200) return const UpdateResult(UpdateState.failed);
 
-      final tag = (jsonDecode(res.body) as Map)['tag_name'] as String;
+      final json = jsonDecode(res.body) as Map<String, dynamic>;
+      final tag = json['tag_name'] as String;
       final latest = tag.startsWith('v') ? tag.substring(1) : tag;
       final current = (await PackageInfo.fromPlatform()).version;
 
-      return _isNewer(latest, current)
-          ? UpdateResult(UpdateState.available, latest: latest)
-          : UpdateResult(UpdateState.upToDate, latest: latest);
+      if (!_isNewer(latest, current)) {
+        return UpdateResult(UpdateState.upToDate, latest: latest);
+      }
+
+      String? apk;
+      for (final a in (json['assets'] as List? ?? [])) {
+        final m = a as Map;
+        final name = ((m['name'] as String?) ?? '').toLowerCase();
+        if (name.endsWith('.apk')) {
+          apk = m['browser_download_url'] as String?;
+          break;
+        }
+      }
+      return UpdateResult(
+        UpdateState.available,
+        latest: latest,
+        releaseUrl: (json['html_url'] as String?) ?? releasesPage,
+        downloadUrl: apk,
+      );
     } catch (_) {
       return const UpdateResult(UpdateState.failed);
     }
