@@ -6,12 +6,6 @@ import 'haptic_service.dart';
 import 'theme.dart';
 
 class VoteButtons extends ConsumerWidget {
-      final fg = !active
-        ? Colors.white
-        : (ThemeData.estimateBrightnessForColor(activeColor) ==
-                Brightness.light
-            ? Colors.black
-            : Colors.white);
   const VoteButtons({
     super.key,
     required this.habitId,
@@ -27,6 +21,14 @@ class VoteButtons extends ConsumerWidget {
   // 48px tap area, 32px visible box
   Widget _box(
       IconData icon, bool active, Color activeColor, VoidCallback onTap) {
+    // Black or white icon, whichever is readable on the button color
+    final fg = !active
+        ? Colors.white
+        : (ThemeData.estimateBrightnessForColor(activeColor) ==
+                Brightness.light
+            ? Colors.black
+            : Colors.white);
+
     return InkWell(
       borderRadius: BorderRadius.circular(24),
       onTap: () {
