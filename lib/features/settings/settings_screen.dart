@@ -303,12 +303,20 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   : const Icon(Icons.refresh),
               onTap: _checking ? null : _checkUpdate,
             ),
-            if (_update?.state == UpdateState.available)
+                       if (_update?.state == UpdateState.available) ...[
               ListTile(
-                title: const Text('Open download page'),
-                trailing: const Icon(Icons.open_in_new, size: 18),
-                onTap: () => _open(UpdateChecker.releasesPage),
+                title: Text('Download v${_update!.latest}'),
+                subtitle: const Text('Opens the APK download in your browser'),
+                trailing: const Icon(Icons.download),
+                onTap: () =>
+                    _open(_update!.downloadUrl ?? _update!.releaseUrl),
               ),
+              ListTile(
+                title: const Text("What's new"),
+                trailing: const Icon(Icons.open_in_new, size: 18),
+                onTap: () => _open(_update!.releaseUrl),
+              ),
+            ],
           ]),
           const SizedBox(height: 24),
           FutureBuilder<PackageInfo>(
