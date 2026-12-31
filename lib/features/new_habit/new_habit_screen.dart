@@ -188,7 +188,12 @@ class _NewHabitScreenState extends ConsumerState<NewHabitScreen> {
                           : AppColors.card,
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Icon(habitIcons[i]),
+                      child: Icon(
+                      habitIcons[i],
+                      color: (i == _icon && !usingEmoji)
+                          ? AppColors.onAccent
+                          : Colors.white,
+                    ),
                   ),
                 ),
             ],
@@ -196,37 +201,42 @@ class _NewHabitScreenState extends ConsumerState<NewHabitScreen> {
           const SizedBox(height: 16),
           const Text('Custom emoji'),
           const SizedBox(height: 8),
-          Row(
-            children: [
-              GestureDetector(
-                onTap: _pickEmoji,
-                child: Container(
-                  width: 56,
-                  height: 56,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: usingEmoji ? AppColors.accent : AppColors.card,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: usingEmoji
-                      ? Text(_emoji, style: const TextStyle(fontSize: 28))
-                      : const Icon(Icons.add_reaction_outlined),
+                   Material(
+            color: AppColors.card,
+            borderRadius: BorderRadius.circular(12),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: _pickEmoji,
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  children: [
+                    if (usingEmoji)
+                      Text(_emoji, style: const TextStyle(fontSize: 24))
+                    else
+                      const Icon(Icons.add_reaction_outlined),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        usingEmoji
+                            ? 'Tap to change emoji'
+                            : 'Tap to choose an emoji',
+                        style: const TextStyle(color: Colors.white70),
+                      ),
+                    ),
+                    if (usingEmoji)
+                      InkWell(
+                        onTap: () => setState(() => _emoji = ''),
+                        child: const Padding(
+                          padding: EdgeInsets.all(4),
+                          child: Icon(Icons.close, size: 20),
+                        ),
+                      ),
+                  ],
                 ),
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  usingEmoji ? 'Tap to change' : 'Tap to choose an emoji',
-                  style: const TextStyle(color: Colors.white70),
-                ),
-              ),
-              if (usingEmoji)
-                IconButton(
-                  tooltip: 'Remove emoji',
-                  icon: const Icon(Icons.close),
-                  onPressed: () => setState(() => _emoji = ''),
-                ),
-            ],
+            ),
           ),
           const SizedBox(height: 24),
           const Text('End Date'),
