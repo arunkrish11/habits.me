@@ -6,6 +6,12 @@ import 'haptic_service.dart';
 import 'theme.dart';
 
 class VoteButtons extends ConsumerWidget {
+      final fg = !active
+        ? Colors.white
+        : (ThemeData.estimateBrightnessForColor(activeColor) ==
+                Brightness.light
+            ? Colors.black
+            : Colors.white);
   const VoteButtons({
     super.key,
     required this.habitId,
@@ -38,7 +44,7 @@ class VoteButtons extends ConsumerWidget {
               color: active ? activeColor : AppColors.background,
               borderRadius: BorderRadius.circular(6),
             ),
-            child: Icon(icon, size: 18),
+            child: Icon(icon, size: 18, color: fg),
           ),
         ),
       ),

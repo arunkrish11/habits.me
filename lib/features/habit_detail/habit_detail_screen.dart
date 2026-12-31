@@ -53,6 +53,7 @@ class _HabitDetailScreenState extends ConsumerState<HabitDetailScreen> {
   );
 
   Widget _dayCircle(int day, Map<String, int> byDay) {
+  
     final date = DateTime(_month.year, _month.month, day);
     final now = DateTime.now();
     final isFuture = date.isAfter(DateTime(now.year, now.month, now.day));
@@ -69,14 +70,18 @@ class _HabitDetailScreenState extends ConsumerState<HabitDetailScreen> {
         decoration: BoxDecoration(
           color: color,
           shape: BoxShape.circle,
-          border: isSelected ? Border.all(color: Colors.white, width: 2) : null,
+          border: isSelected               ? Border.all(
+                  color: status == 1 ? AppColors.onAccent : Colors.white,
+                  width: 2) : null,
         ),
         alignment: Alignment.center,
-        child: Text(
+                child: Text(
           '$day',
           style: TextStyle(
             fontSize: 12,
-            color: isFuture ? Colors.white24 : Colors.white,
+            color: isFuture
+                ? Colors.white24
+                : (status == 1 ? AppColors.onAccent : Colors.white),
           ),
         ),
       ),
