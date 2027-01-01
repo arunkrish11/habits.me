@@ -50,6 +50,7 @@ dependencies:
   vibration: ^3.2.1
   emoji_picker_flutter: ^4.5.4
   http: ^1.7.0
+  device_info_plus: ^13.3.0
 
 dev_dependencies:
   flutter_test:
