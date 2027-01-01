@@ -51,12 +51,11 @@ class NotificationService {
       title: 'habits.me',
       body: 'Time to check in on your habits',
       scheduledDate: when,
-            notificationDetails: NotificationDetails(
+      notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
           'daily_reminder',
           'Daily reminder',
           icon: 'ic_notification',
-          largeIcon: DrawableResourceAndroidBitmap('notification_large'),
           importance: Importance.high,
           priority: Priority.high,
         ),

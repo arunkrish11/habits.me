@@ -1,14 +1,15 @@
 # Changelog
-## 2.1.0
+## 2.1.0 - 01/01/2027
 - Added "Best Consistency" (highest 30-day score) to the habit stats
 - Added a "Check for updates" button in Settings, with a download link when a newer version exists (needs internet, only runs when tapped)
-- Notification now shows the habits.me logo, and a clearer small icon
 - 20 themes, including 5 black themes with different button colors
 - Custom emoji field is now one full-width tap target
-- Settings and New habit are now icon buttons at the bottom of the home screen
 - The app now uses the phone's system font
+- The settings icon sits at the top right, next to the date.
+- The plus button floats at the bottom right, and a long list scrolls past it with room to spare.
+- The notification shows the circle with the tick the right.
 
-## [2.0.0] - 2026-10-02
+## 2.0.0 - 02/10/2026
 
 ### Added
 - Long-press to reorder habits (Active and Inactive lists)
