@@ -1,5 +1,5 @@
 # Changelog
-## 2.1.0
+## 2.1.0 - 01/01/2027
 - Added "Best Consistency" (highest 30-day score) to the habit stats
 - Added a "Check for updates" button in Settings, with a download link when a newer version exists (needs internet, only runs when tapped)
 - 20 themes, including 5 black themes with different button colors
@@ -9,7 +9,7 @@
 - The plus button floats at the bottom right, and a long list scrolls past it with room to spare.
 - The notification shows the circle with the tick the right.
 
-## [2.0.0] - 2026-10-02
+## 2.0.0 - 02/10/2026
 
 ### Added
 - Long-press to reorder habits (Active and Inactive lists)
