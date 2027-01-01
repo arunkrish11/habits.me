@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-
 import '../../core/backup_service.dart';
 import '../../core/date_utils.dart';
 import '../../core/habit_icons.dart';
@@ -48,8 +47,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback(
-      (_) => BackupService.runIfDue(ref.read(dbProvider)),
-    );
+        (_) => BackupService.runIfDue(ref.read(dbProvider)));
   }
 
   Future<void> _pickDay() async {
@@ -71,13 +69,13 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
       onReorderStart: (_) => HapticService.tap(),
       proxyDecorator: (child, index, animation) =>
           Material(color: Colors.transparent, child: child),
-          onReorder: (oldIndex, newIndex) {
-            if (newIndex > oldIndex) newIndex -= 1;
-            final list = [...items];
-            list.insert(newIndex, list.removeAt(oldIndex));
-            setState(() => _pending = list.map((h) => h.id).toList());
-            ref.read(dbProvider).reorder(list);
-          },
+      onReorder: (oldIndex, newIndex) {
+        if (newIndex > oldIndex) newIndex -= 1;
+        final list = [...items];
+        list.insert(newIndex, list.removeAt(oldIndex));
+        setState(() => _pending = list.map((h) => h.id).toList());
+        ref.read(dbProvider).reorder(list);
+      },
       children: [
         for (var i = 0; i < items.length; i++)
           ReorderableDelayedDragStartListener(
@@ -103,8 +101,18 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         _ordered(habits.where((h) => !endedBefore(h, _day)).toList());
     final inactive =
         _ordered(habits.where((h) => endedBefore(h, _day)).toList());
-        
+
     return Scaffold(
+      floatingActionButton: FloatingActionButton(
+        tooltip: 'New habit',
+        backgroundColor: AppColors.accent,
+        foregroundColor: AppColors.onAccent,
+        onPressed: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const NewHabitScreen()),
+        ),
+        child: const Icon(Icons.add),
+      ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -112,12 +120,10 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    'habits.me',
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
+                  const Text('habits.me',
+                      style: TextStyle(fontWeight: FontWeight.bold)),
+                  const Spacer(),
                   InkWell(
                     onTap: _pickDay,
                     child: Padding(
@@ -131,15 +137,27 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                       ),
                     ),
                   ),
+                  const SizedBox(width: 4),
+                  // Moved 8px right so the icon lines up with the screen margin
+                  Transform.translate(
+                    offset: const Offset(8, 0),
+                    child: IconButton(
+                      tooltip: 'Settings',
+                      icon: const Icon(Icons.settings_outlined),
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const SettingsScreen()),
+                      ),
+                    ),
+                  ),
                 ],
               ),
               if (_day != dateOnly(DateTime.now())) ...[
                 const SizedBox(height: 12),
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 4,
-                  ),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                   decoration: BoxDecoration(
                     color: AppColors.card,
                     borderRadius: BorderRadius.circular(8),
@@ -148,8 +166,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                     children: [
                       Expanded(
                         child: Text(
-                          'Viewing ${DateFormat('d MMM').format(_day)}',
-                        ),
+                            'Viewing ${DateFormat('d MMM').format(_day)}'),
                       ),
                       TextButton(
                         onPressed: () =>
@@ -160,16 +177,19 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                   ),
                 ),
               ],
-              const SizedBox(height: 24),
+              const SizedBox(height: 16),
               Expanded(
                 child: ListView(
+                  // extra space at the bottom so the floating button
+                  // never covers the last habit
+                  padding: const EdgeInsets.only(bottom: 88),
                   children: [
                     const Text('Active'),
                     if (active.isEmpty)
                       const Padding(
                         padding: EdgeInsets.symmetric(vertical: 16),
                         child: Text(
-                          'No active habits yet. Tap New to create one.',
+                          'No active habits yet. Tap + to create one.',
                           style: TextStyle(color: Colors.white70),
                         ),
                       ),
@@ -183,43 +203,14 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                           children: [
                             Text('Inactive (${inactive.length})'),
                             const SizedBox(width: 4),
-                            Icon(
-                              _showInactive
-                                  ? Icons.expand_less
-                                  : Icons.expand_more,
-                            ),
+                            Icon(_showInactive
+                                ? Icons.expand_less
+                                : Icons.expand_more),
                           ],
                         ),
                       ),
                       if (_showInactive) _group(inactive, false, logs),
                     ],
-                  ],
-                ),
-              ),
-                            Padding(
-                padding: const EdgeInsets.only(top: 12, bottom: 4),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    _BottomIconButton(
-                      icon: Icons.settings_outlined,
-                      tooltip: 'Settings',
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (_) => const SettingsScreen()),
-                      ),
-                    ),
-                    _BottomIconButton(
-                      icon: Icons.add,
-                      tooltip: 'New habit',
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (_) => const NewHabitScreen()),
-                      ),
-                    ),
                   ],
                 ),
               ),
@@ -270,37 +261,6 @@ class _HabitTile extends StatelessWidget {
                 day: key,
               )
             : Text('${stats.consistency}%'),
-      ),
-    );
-  }
-}
-
-class _BottomIconButton extends StatelessWidget {
-  const _BottomIconButton({
-    required this.icon,
-    required this.tooltip,
-    required this.onPressed,
-  });
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    return Tooltip(
-      message: tooltip,
-      child: Material(
-        color: AppColors.card,
-        borderRadius: BorderRadius.circular(16),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: onPressed,
-          child: SizedBox(
-            width: 56,
-            height: 56,
-            child: Center(child: Icon(icon, size: 26)),
-          ),
-        ),
       ),
     );
   }
